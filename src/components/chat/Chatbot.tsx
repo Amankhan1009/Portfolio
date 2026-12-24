@@ -38,14 +38,46 @@ I can help you explore Aman's technical skills, production AI architectures, Age
 };
 
 /**
- * Inline markdown renderer for chat bubbles.
- * Converts headings, bullets, bold, code, links, and translates any table syntax into clean cards.
+ * Renders structured chat messages with clear visual hierarchy:
+ * - Distinct numbered project headings with divider spacing
+ * - Muted uppercase micro-labels for Overview / Architecture / Tech Stack / Links
+ * - Rounded tech-stack pills and clickable link badges
+ * - Automatic table-to-card fallback if a model ever outputs pipe syntax
  */
 function FormattedMessage({ content }: { content: string }) {
   if (!content) return null;
 
   const lines = content.split("\n");
   const renderedElements: React.ReactNode[] = [];
+  let seenProjectHeading = false;
+
+  const renderProjectHeading = (
+    key: string,
+    title: string,
+    numberBadge?: string,
+  ) => {
+    const needsDivider = seenProjectHeading;
+    seenProjectHeading = true;
+
+    return (
+      <div
+        key={key}
+        className={cn(
+          "flex items-start gap-2",
+          needsDivider ? "border-border mt-4 border-t pt-3.5" : "mt-2.5 pt-0.5",
+        )}
+      >
+        {numberBadge ? (
+          <span className="bg-accent/15 text-accent-text mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 font-mono text-[11px] font-semibold">
+            {numberBadge}
+          </span>
+        ) : null}
+        <h4 className="text-foreground text-[15px] leading-snug font-semibold tracking-tight">
+          {parseMarkdownLine(title)}
+        </h4>
+      </div>
+    );
+  };
 
   let idx = 0;
   while (idx < lines.length) {
@@ -53,7 +85,7 @@ function FormattedMessage({ content }: { content: string }) {
     const trimmed = rawLine.trim();
 
     if (!trimmed) {
-      renderedElements.push(<div key={`blank-${idx}`} className="h-1.5" />);
+      renderedElements.push(<div key={`blank-${idx}`} className="h-1" />);
       idx++;
       continue;
     }
@@ -97,7 +129,7 @@ function FormattedMessage({ content }: { content: string }) {
         const rows = isFirstLineHeader ? tableLines.slice(1) : tableLines;
 
         renderedElements.push(
-          <div key={`table-block-${idx}`} className="my-2.5 space-y-2">
+          <div key={`table-block-${idx}`} className="my-2.5 space-y-2.5">
             {rows.map((rowStr, rIdx) => {
               const cells = rowStr
                 .split("|")
@@ -108,22 +140,28 @@ function FormattedMessage({ content }: { content: string }) {
 
               const isNumberedTitle =
                 /^\d+$/.test(cells[0]) && cells.length > 1;
-              const title = isNumberedTitle
-                ? `${cells[0]}. ${cells[1]}`
-                : cells[0];
+              const title = isNumberedTitle ? cells[1] : cells[0];
+              const badge = isNumberedTitle ? cells[0] : undefined;
               const details = isNumberedTitle ? cells.slice(2) : cells.slice(1);
 
               return (
                 <div
                   key={`card-${rIdx}`}
-                  className="border-border/80 bg-card-hover/40 hover:border-accent/40 rounded-xl border p-3 shadow-xs transition-colors"
+                  className="border-border bg-card-hover/50 rounded-xl border p-3"
                 >
-                  <div className="text-foreground flex items-center gap-1.5 text-sm font-semibold">
-                    {parseMarkdownLine(title)}
+                  <div className="flex items-start gap-2">
+                    {badge ? (
+                      <span className="bg-accent/15 text-accent-text mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md px-1 font-mono text-[11px] font-semibold">
+                        {badge}
+                      </span>
+                    ) : null}
+                    <div className="text-foreground text-[14px] leading-snug font-semibold">
+                      {parseMarkdownLine(title)}
+                    </div>
                   </div>
 
                   {details.length > 0 && (
-                    <div className="mt-2 space-y-1.5 text-xs">
+                    <div className="mt-2.5 space-y-2 text-xs">
                       {details.map((detail, dIdx) => {
                         const headerIndex = isNumberedTitle
                           ? dIdx + 2
@@ -137,7 +175,7 @@ function FormattedMessage({ content }: { content: string }) {
                           >
                             {headerLabel && (
                               <span className="text-foreground-subtle mb-0.5 block font-mono text-[10px] tracking-wider uppercase">
-                                {headerLabel}:
+                                {headerLabel}
                               </span>
                             )}
                             <div>{parseMarkdownLine(detail)}</div>
@@ -155,60 +193,134 @@ function FormattedMessage({ content }: { content: string }) {
       continue;
     }
 
-    // Headings
-    if (trimmed.startsWith("### ")) {
-      renderedElements.push(
-        <h4
-          key={`h4-${idx}`}
-          className="text-foreground mt-3.5 mb-1 text-sm font-semibold tracking-tight"
-        >
-          {parseMarkdownLine(trimmed.slice(4))}
-        </h4>,
-      );
+    // Markdown Headings (### 1. Title or ### Title or ## Title)
+    const headingMatch = trimmed.match(/^#{2,3}\s+(.*)$/);
+    if (headingMatch) {
+      const headingText = headingMatch[1].trim();
+      const numberedHeading = headingText.match(/^(\d+)\.\s+(.*)$/);
+      if (numberedHeading) {
+        renderedElements.push(
+          renderProjectHeading(
+            `h-${idx}`,
+            numberedHeading[2].replace(/^\*\*(.*)\*\*$/, "$1"),
+            numberedHeading[1],
+          ),
+        );
+      } else {
+        renderedElements.push(
+          renderProjectHeading(
+            `h-${idx}`,
+            headingText.replace(/^\*\*(.*)\*\*$/, "$1"),
+          ),
+        );
+      }
       idx++;
       continue;
     }
-    if (trimmed.startsWith("## ")) {
+
+    // Numbered item headings (e.g. "1. **SentinelDock**" or "1. SentinelDock")
+    const numberedMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+    if (numberedMatch) {
+      const num = numberedMatch[1];
+      const rest = numberedMatch[2].trim();
+      const cleanTitle = rest.replace(/^\*\*(.*)\*\*$/, "$1");
       renderedElements.push(
-        <h3
-          key={`h3-${idx}`}
-          className="text-foreground mt-4 mb-1 text-base font-semibold tracking-tight"
-        >
-          {parseMarkdownLine(trimmed.slice(3))}
-        </h3>,
+        renderProjectHeading(`num-${idx}`, cleanTitle, num),
       );
       idx++;
       continue;
     }
 
-    // Bullet points
+    // Strip optional bullet prefix to inspect structured labels
     const isBullet =
       trimmed.startsWith("- ") ||
       trimmed.startsWith("* ") ||
       trimmed.startsWith("• ");
-    const isNumbered = /^\d+\.\s/.test(trimmed);
+    const candidate = isBullet ? trimmed.slice(2).trim() : trimmed;
 
-    if (isBullet || isNumbered) {
-      const textContent = isBullet
-        ? trimmed.slice(2)
-        : trimmed.replace(/^\d+\.\s/, "");
+    // Labeled detail row: **Overview**: ..., **Tech Stack**: ..., **Links**: ...
+    const labelMatch = candidate.match(
+      /^(?:\*\*)?(Overview|Summary|Architecture|Agentic Architecture|AI \/ Agentic Architecture|Key Features|Highlights|Tech Stack|Technologies|Stack|Links|Role|Dates|Education|Email|GitHub|LinkedIn|Tech Blog|Resume|Note)(?:\*\*)?\s*:\s*(.*)$/i,
+    );
+    if (labelMatch) {
+      const rawLabel = labelMatch[1].trim();
+      const value = labelMatch[2].trim();
+      const normalized = rawLabel.toLowerCase();
 
+      if (
+        normalized === "tech stack" ||
+        normalized === "technologies" ||
+        normalized === "stack"
+      ) {
+        const items = value
+          .split(",")
+          .map((item) => item.replace(/`/g, "").replace(/\*\*/g, "").trim())
+          .filter(Boolean);
+
+        renderedElements.push(
+          <div key={`stack-${idx}`} className="pt-1.5">
+            <span className="text-foreground-subtle mb-1.5 block font-mono text-[10px] font-medium tracking-wider uppercase">
+              {rawLabel}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {items.map((tech, tIdx) => (
+                <span
+                  key={tIdx}
+                  className="border-border bg-background text-foreground-muted rounded-full border px-2 py-0.5 font-mono text-[11px]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>,
+        );
+      } else if (normalized === "links") {
+        renderedElements.push(
+          <div key={`links-${idx}`} className="pt-1.5">
+            <span className="text-foreground-subtle mb-1.5 block font-mono text-[10px] font-medium tracking-wider uppercase">
+              {rawLabel}
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {parseLinksAsPills(value)}
+            </div>
+          </div>,
+        );
+      } else {
+        renderedElements.push(
+          <div key={`field-${idx}`} className="pt-1">
+            <span className="text-foreground-subtle mb-0.5 block font-mono text-[10px] font-medium tracking-wider uppercase">
+              {rawLabel}
+            </span>
+            <p className="text-foreground-muted text-[13px] leading-relaxed">
+              {parseMarkdownLine(value)}
+            </p>
+          </div>,
+        );
+      }
+      idx++;
+      continue;
+    }
+
+    // Regular bullet point
+    if (isBullet) {
       renderedElements.push(
         <div
           key={`bullet-${idx}`}
           className="my-0.5 flex items-start gap-2 pl-1"
         >
-          <span className="text-accent mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
-          <div className="flex-1 text-sm">{parseMarkdownLine(textContent)}</div>
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-60" />
+          <div className="flex-1 text-[13px] leading-relaxed">
+            {parseMarkdownLine(candidate)}
+          </div>
         </div>,
       );
       idx++;
       continue;
     }
 
-    // Paragraph
+    // Standalone paragraph (inherits bubble text color so user bubbles stay crisp)
     renderedElements.push(
-      <p key={`p-${idx}`} className="text-sm">
+      <p key={`p-${idx}`} className="text-[13px]">
         {parseMarkdownLine(trimmed)}
       </p>,
     );
@@ -216,59 +328,96 @@ function FormattedMessage({ content }: { content: string }) {
   }
 
   return (
-    <div className="space-y-1.5 text-sm leading-relaxed">
+    <div className="space-y-1 text-[13px] leading-relaxed">
       {renderedElements}
     </div>
   );
 }
 
+function getFriendlyLinkLabel(url: string, explicitLabel?: string): string {
+  if (explicitLabel && explicitLabel.trim().length > 0) {
+    return explicitLabel.trim();
+  }
+  if (url.includes("github.com")) return "GitHub";
+  if (url.includes("t.me")) return "Telegram Bot";
+  if (url.includes("dev.to")) return "Tech Blog";
+  if (url.includes("linkedin.com")) return "LinkedIn";
+  if (
+    url.includes("onrender.com") ||
+    url.includes("vercel.app") ||
+    url.includes("streamlit.app")
+  )
+    return "Live Demo";
+  return "Open Link";
+}
+
+function parseLinksAsPills(text: string): React.ReactNode[] {
+  const linkRegex =
+    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|<(https?:\/\/[^\s>]+)>|(https?:\/\/[^\s<>)"]+)/g;
+  const pills: React.ReactNode[] = [];
+  let match: RegExpExecArray | null;
+  let count = 0;
+
+  while ((match = linkRegex.exec(text)) !== null) {
+    const explicitLabel = match[1];
+    const url = match[2] || match[3] || match[4];
+    const label = getFriendlyLinkLabel(url, explicitLabel);
+
+    pills.push(
+      <a
+        key={`link-pill-${count++}`}
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="border-border bg-background text-accent-text hover:border-accent/60 hover:bg-accent/10 inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
+      >
+        <span>{label}</span>
+        <ArrowUpRight size={12} className="shrink-0" />
+      </a>,
+    );
+  }
+
+  if (pills.length === 0) {
+    return parseMarkdownLine(text);
+  }
+  return pills;
+}
+
 function parseMarkdownLine(text: string): React.ReactNode[] {
   const tokenRegex =
-    /(\[.*?\]\(https?:\/\/[^\s)]+\)|<https?:\/\/[^\s>]+>|https?:\/\/[^\s<>)"]+|\*\*.*?\*\*|`.*?`|\*[^*\n]+\*)/g;
+    /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|<https?:\/\/[^\s>]+>|https?:\/\/[^\s<>)"]+|\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*)/g;
   const parts = text.split(tokenRegex);
 
   return parts.map((part, i) => {
     // Markdown link [text](url)
-    if (part.startsWith("[") && part.includes("](") && part.endsWith(")")) {
-      const match = part.match(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/);
-      if (match) {
-        return (
-          <a
-            key={i}
-            href={match[2]}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent hover:text-accent-hover inline-flex items-center gap-0.5 underline transition-colors"
-          >
-            <span>{match[1]}</span>
-            <ArrowUpRight size={12} className="inline shrink-0" />
-          </a>
-        );
-      }
+    const mdLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (mdLink) {
+      return (
+        <a
+          key={i}
+          href={mdLink[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent-text hover:text-accent-hover inline-flex items-center gap-0.5 font-medium underline underline-offset-2 transition-colors"
+        >
+          <span>{mdLink[1]}</span>
+          <ArrowUpRight size={12} className="inline shrink-0" />
+        </a>
+      );
     }
 
     // Angle bracket link <https://...>
     if (part.startsWith("<http") && part.endsWith(">")) {
       const url = part.slice(1, -1);
-      let label = "Link";
-      if (url.includes("github.com")) label = "GitHub Repository";
-      else if (url.includes("t.me")) label = "Telegram Bot";
-      else if (
-        url.includes("onrender.com") ||
-        url.includes("vercel.app") ||
-        url.includes("streamlit.app")
-      )
-        label = "Live Demo";
-
       return (
         <a
           key={i}
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:text-accent-hover inline-flex items-center gap-0.5 underline transition-colors"
+          className="text-accent-text hover:text-accent-hover inline-flex items-center gap-0.5 font-medium underline underline-offset-2 transition-colors"
         >
-          <span>{label}</span>
+          <span>{getFriendlyLinkLabel(url)}</span>
           <ArrowUpRight size={12} className="inline shrink-0" />
         </a>
       );
@@ -276,25 +425,15 @@ function parseMarkdownLine(text: string): React.ReactNode[] {
 
     // Bare URL (e.g. https://github.com/...)
     if (part.startsWith("http://") || part.startsWith("https://")) {
-      let label = "Link";
-      if (part.includes("github.com")) label = "GitHub Repository";
-      else if (part.includes("t.me")) label = "Telegram Bot";
-      else if (
-        part.includes("onrender.com") ||
-        part.includes("vercel.app") ||
-        part.includes("streamlit.app")
-      )
-        label = "Live Demo";
-
       return (
         <a
           key={i}
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:text-accent-hover inline-flex items-center gap-0.5 underline transition-colors"
+          className="text-accent-text hover:text-accent-hover inline-flex items-center gap-0.5 font-medium underline underline-offset-2 transition-colors"
         >
-          <span>{label}</span>
+          <span>{getFriendlyLinkLabel(part)}</span>
           <ArrowUpRight size={12} className="inline shrink-0" />
         </a>
       );
@@ -314,7 +453,7 @@ function parseMarkdownLine(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="border-border bg-background text-accent-text rounded border px-1 py-0.5 font-mono text-xs"
+          className="border-border bg-background text-accent-text rounded border px-1 py-0.5 font-mono text-[11px]"
         >
           {part.slice(1, -1)}
         </code>
