@@ -15,7 +15,7 @@ export const siteConfig = {
   bio: "Software Engineer at Capgemini and B.Tech Information Technology graduate specializing in Backend AI Engineering, LLM Evaluation, and Cloud Infrastructure. Experienced in building fault-tolerant FastAPI services, stateful LangGraph/MCP multi-agent workflows, OpenTelemetry observability pipelines, and automated CI/CD quality gates using Python, PostgreSQL, Redis, Docker, and AWS.",
   currentlyFocusedOn: "Agentic AI, LLM evaluation & cloud infrastructure",
   location: "Dhanbad, Jharkhand, India",
-  url: "https://portfolio-tau-seven-apt5vzjy71.vercel.app/",
+  url: "https://mdamanalam.vercel.app/",
   email: "amankhan34356@gmail.com",
   contactMessage:
     "Have a project, an idea, or an opportunity in mind? I’m always open to discussing AI engineering, backend systems, and DevOps.",
