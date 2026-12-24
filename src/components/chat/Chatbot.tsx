@@ -314,7 +314,7 @@ function parseMarkdownLine(text: string): React.ReactNode[] {
       return (
         <code
           key={i}
-          className="border-border bg-background rounded border px-1 py-0.5 font-mono text-xs text-blue-400"
+          className="border-border bg-background text-accent-text rounded border px-1 py-0.5 font-mono text-xs"
         >
           {part.slice(1, -1)}
         </code>
@@ -597,19 +597,12 @@ export function Chatbot() {
           whileTap={{ scale: 0.95 }}
           aria-label={isOpen ? "Close AI Assistant" : "Open AI Assistant"}
           className={cn(
-            "relative flex h-14 w-14 items-center justify-center rounded-full shadow-2xl transition-all duration-300",
+            "relative flex h-13 w-13 items-center justify-center rounded-full shadow-lg transition-colors duration-200",
             isOpen
-              ? "border-border bg-card text-foreground border"
-              : "bg-accent text-accent-foreground shadow-accent/25 hover:bg-accent-hover ring-4 ring-blue-500/20",
+              ? "border-border bg-card text-foreground hover:bg-card-hover border"
+              : "bg-accent text-accent-foreground hover:bg-accent-hover",
           )}
         >
-          {!isOpen && (
-            <span
-              aria-hidden
-              className="bg-accent/40 absolute -inset-1 animate-ping rounded-full opacity-40 duration-1000"
-            />
-          )}
-
           <AnimatePresence mode="wait" initial={false}>
             {isOpen ? (
               <motion.div
@@ -656,7 +649,7 @@ export function Chatbot() {
               <div className="flex items-center gap-3">
                 <div className="border-border bg-accent/10 text-accent relative flex h-9 w-9 items-center justify-center rounded-full border">
                   <Bot size={20} />
-                  <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-[#18181b]" />
+                  <span className="ring-card absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
@@ -739,7 +732,7 @@ export function Chatbot() {
                           className={cn(
                             "mt-1 text-right text-[10px]",
                             isUser
-                              ? "text-blue-100/70"
+                              ? "text-accent-foreground/75"
                               : "text-foreground-subtle",
                           )}
                         >
@@ -771,7 +764,7 @@ export function Chatbot() {
 
               {/* Error Banner */}
               {errorMessage && (
-                <div className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-xs leading-relaxed text-red-300">
+                <div className="rounded-lg border border-red-500/25 bg-red-500/10 p-3 text-xs leading-relaxed text-red-700 dark:text-red-300">
                   <p className="font-semibold">Unable to process message</p>
                   <p className="mt-0.5">{errorMessage}</p>
                   <button
@@ -856,7 +849,7 @@ export function Chatbot() {
                   <Send size={15} />
                 </button>
               </form>
-              <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-zinc-500">
+              <div className="text-foreground-subtle mt-2 flex items-center justify-between px-1 text-[10px]">
                 <span>Enter to send, Shift+Enter for new line</span>
                 <span>Max 2000 chars</span>
               </div>

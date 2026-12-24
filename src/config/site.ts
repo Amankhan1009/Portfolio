@@ -12,17 +12,19 @@ export const siteConfig = {
   role: "AI Engineer",
   roles: ["AI Engineer", "Platform Engineer", "DevOps Engineer"],
   tagline: "Building Production AI Systems with Agentic AI, MLOps & Cloud.",
-  bio: "B.Tech Information Technology graduate focused on AI Engineering and Generative AI, with hands-on experience building and deploying Agentic AI systems, RAG applications, and machine learning services. Skilled in LangGraph, LangChain, FastAPI, PostgreSQL, Docker, AWS, and CI/CD, with experience developing tested, stateful, and production-oriented AI applications.",
-  currentlyFocusedOn: "Agentic AI systems & RAG applications",
+  bio: "Software Engineer at Capgemini and B.Tech Information Technology graduate specializing in Backend AI Engineering, LLM Evaluation, and Cloud Infrastructure. Experienced in building fault-tolerant FastAPI services, stateful LangGraph/MCP multi-agent workflows, OpenTelemetry observability pipelines, and automated CI/CD quality gates using Python, PostgreSQL, Redis, Docker, and AWS.",
+  currentlyFocusedOn: "Agentic AI, LLM evaluation & cloud infrastructure",
   location: "Dhanbad, Jharkhand, India",
   url: "https://portfolio-tau-seven-apt5vzjy71.vercel.app/",
   email: "amankhan34356@gmail.com",
   contactMessage:
     "Have a project, an idea, or an opportunity in mind? I’m always open to discussing AI engineering, backend systems, and DevOps.",
-  availability: "Open to work, internships, freelance, and collaboration",
+  availability:
+    "Open to AI Engineering opportunities, freelance, and collaboration",
   links: {
     github: "https://github.com/Amankhan1009",
     linkedin: "https://www.linkedin.com/in/md-aman-alam-a04552289/",
+    blog: "https://dev.to/amankhan1009",
     resume: "/Md%20Aman%20Alam%20Resume.pdf",
   },
   education: {
@@ -43,9 +45,12 @@ export const siteConfig = {
         "XGBoost",
         "LangChain",
         "LangGraph",
+        "MCP",
         "Hugging Face",
         "LLMs",
         "RAG",
+        "LLM-as-a-Judge Evaluation",
+        "Guardrails",
         "Embeddings",
         "Vector Search",
         "Prompt Engineering",
@@ -56,8 +61,10 @@ export const siteConfig = {
       category: "Backend & Data",
       items: [
         "FastAPI",
+        "Async SQLAlchemy",
         "Streamlit",
         "PostgreSQL",
+        "Redis",
         "MongoDB",
         "SQL Server",
         "SQLite",
@@ -72,6 +79,7 @@ export const siteConfig = {
         "Microsoft Azure",
         "Docker",
         "Kubernetes",
+        "Helm",
         "Terraform",
         "Model Deployment",
         "Model Serving",
@@ -86,6 +94,8 @@ export const siteConfig = {
         "Jenkins",
         "Linux",
         "Pytest",
+        "OpenTelemetry",
+        "LangSmith",
         "Gitleaks",
         "Trivy",
         "Prometheus",
@@ -95,36 +105,25 @@ export const siteConfig = {
   ],
   projects: [
     {
-      name: "Daily Hadith AI Agent — Autonomous Canonical Verification Engine",
+      name: "rlvr-micro — Empirical RLVR & GRPO Study",
       description:
-        "A production autonomous agentic broadcast system engineered with LangGraph for canonical text integrity and zero-hallucination verification. Features strict calendar-day delivery idempotency, Groq LLM contextual reflection synthesis, automated multi-channel Telegram dispatch, and resilient GitHub Actions cloud orchestration backed by 106 automated tests.",
+        "An empirical study of Reinforcement Learning with Verifiable Rewards on Qwen2.5-1.5B under a fixed LoRA budget, comparing vanilla GRPO, unbiased Dr. GRPO, and LoRA-SFT on a 4,300-row zero-leakage Countdown task. Includes a safe AST + Fraction verifier (12/12 tests), reward-hacking controls, and pass@1/pass@8 generalization analysis — beating LoRA-SFT by +12.0 pts ID greedy (52.3%) and 1.62× OOD greedy (7.0%).",
       tags: [
         "Python",
-        "LangGraph",
-        "FastAPI",
-        "Groq",
-        "PostgreSQL",
-        "SQLAlchemy",
-        "Docker",
-        "Telegram Bot API",
-        "GitHub Actions",
-        "CI/CD",
+        "RLVR",
+        "GRPO",
+        "Dr. GRPO",
+        "LoRA",
+        "Qwen2.5",
+        "Pytest",
+        "Research",
       ],
-      github: "https://github.com/Amankhan1009/daily-hadith-ai-agent",
-      demo: "https://daily-hadith-ai-agent-46ie.onrender.com",
-    },
-    {
-      name: "DeepCite",
-      description:
-        "An AI-powered research agent that performs structured research, verifies sources, extracts evidence, fact-checks findings, and generates citation-backed reports with human-in-the-loop approval and research-quality evaluation.",
-      tags: ["Python", "LangGraph", "MCP", "FastAPI", "PostgreSQL"],
-      github: "https://github.com/Amankhan1009/Deepcite.git",
-      demo: "https://deepcite.vercel.app",
+      github: "https://github.com/Amankhan1009/rlvr-micro",
     },
     {
       name: "RAGBench — Production LLM & RAG Evaluation Platform",
       description:
-        "An automated evaluation, benchmarking, and CI/CD regression testing platform for production LLM, RAG, and AI agent systems. Features BYOK encryption, deterministic & LLM-as-a-judge evaluators, automated regression tolerance gates (±2%), and real-time LangSmith cloud observability.",
+        "An automated evaluation, benchmarking, and CI/CD regression testing platform for production LLM, RAG, and AI agent systems. Features multi-provider BYOK encryption (Groq, OpenAI, Claude, Gemini), deterministic & LLM-as-a-judge evaluators, automated regression tolerance gates (±2%), and real-time LangSmith cloud observability.",
       tags: [
         "Python",
         "FastAPI",
@@ -139,6 +138,51 @@ export const siteConfig = {
       ],
       github: "https://github.com/Amankhan1009/RAGBench",
       demo: "https://ragbench-frontend.onrender.com",
+    },
+    {
+      name: "SentinelDock — Drone Security Analyst Agent",
+      description:
+        "An autonomous docked-drone security and safety analyst that synchronizes telemetry with visual detections across 11 geofenced zones. Features cross-frame entity Re-ID, episodic memory, context-aware alerting (17 FP → 0 FP across the 48-frame suite), hybrid SQLite FTS5 BM25 + TF-IDF/trigram RRF search, grounded Q&A with clickable frame citations, thermal/aerial tactical map, live video upload, and optional Gemini VLM support.",
+      tags: [
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Agentic AI",
+        "SQLite FTS5",
+        "Hybrid Search",
+        "Gemini VLM",
+        "Docker",
+        "Pytest",
+      ],
+      github: "https://github.com/Amankhan1009/sentineldock-drone-agent",
+      demo: "https://sentineldock-drone-agent.onrender.com/",
+    },
+    {
+      name: "AI LinkedIn Daily Publisher — AI Engineering Digest",
+      description:
+        "An autonomous $0/month AI research, verification, visual generation, and LinkedIn publishing pipeline running 3×/week via GitHub Actions. Combines Tavily and arXiv discovery, Neon pgvector (768d) semantic deduplication, Gemini + Groq cross-model Critic with live HTTP verification, Cloudflare AI artwork / Pillow cards served via FastAPI, Buffer GraphQL publishing, Telegram alerts, and a Streamlit monitoring dashboard.",
+      tags: [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "Gemini",
+        "Groq",
+        "GitHub Actions",
+        "Docker",
+        "Streamlit",
+        "CI/CD",
+      ],
+      github: "https://github.com/Amankhan1009/AI-LinkedIn-Daily-Publisher",
+      demo: "https://ai-linkedin-daily-publisher.streamlit.app",
+    },
+    {
+      name: "DeepCite",
+      description:
+        "An AI-powered research agent that performs structured multi-step web research, verifies sources, extracts evidence, fact-checks findings, and generates citation-backed reports with human-in-the-loop approval and research-quality evaluation.",
+      tags: ["Python", "LangGraph", "MCP", "FastAPI", "PostgreSQL", "Tavily"],
+      github: "https://github.com/Amankhan1009/Deepcite.git",
+      demo: "https://deepcite.vercel.app",
     },
     {
       name: "AegisAI — Enterprise AI Operations Platform",
@@ -160,6 +204,76 @@ export const siteConfig = {
       demo: "https://aman-aegis-ai.streamlit.app",
     },
     {
+      name: "Daily Hadith AI Agent — Autonomous Canonical Verification Engine",
+      description:
+        "A production autonomous agentic broadcast system engineered with LangGraph for canonical text integrity and zero-hallucination verification. Features Guardrails AI, strict calendar-day delivery idempotency, Groq LLM contextual reflection synthesis, automated multi-channel Telegram dispatch, and resilient GitHub Actions cloud orchestration backed by 106 automated tests.",
+      tags: [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "Groq",
+        "Guardrails AI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Docker",
+        "Telegram Bot API",
+        "GitHub Actions",
+      ],
+      github: "https://github.com/Amankhan1009/daily-hadith-ai-agent",
+      demo: "https://daily-hadith-ai-agent-46ie.onrender.com",
+    },
+    {
+      name: "Guardrail Gateway — LLM Safety & AI Gateway",
+      description:
+        "A decoupled AI guardrail and LLM gateway combining NVIDIA NeMo Guardrails (Colang safety flows, PII & prompt-injection DLP scanners) with Portkey AI Gateway virtual keys and Groq inference. Enforces FastAPI SRE policies with sliding-window rate limiting and 15s timeouts, paired with a Streamlit console and 11 offline unit and integration tests.",
+      tags: [
+        "Python",
+        "FastAPI",
+        "NeMo Guardrails",
+        "Portkey",
+        "Groq",
+        "AI Safety",
+        "Pydantic",
+        "Streamlit",
+        "Pytest",
+      ],
+      github: "https://github.com/Amankhan1009/guardrail-gateway",
+      demo: "https://guardrail-gateway-ai.streamlit.app",
+    },
+    {
+      name: "Customer Support AI Agent",
+      description:
+        "A stateful Agentic AI customer-support system built with LangGraph featuring hybrid intent routing, specialized subgraphs, human-in-the-loop workflows, JWT authentication, and PostgreSQL checkpoint persistence across FastAPI, Streamlit, and Docker.",
+      tags: [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "PostgreSQL",
+        "JWT",
+        "Groq",
+        "Docker",
+        "Streamlit",
+      ],
+      github: "https://github.com/Amankhan1009/customer-support-agent",
+      demo: "https://customer-support-agent-frontend.onrender.com/",
+    },
+    {
+      name: "DevOps AI Copilot",
+      description:
+        "A multi-agent DevOps AI assistant that analyzes GitHub repositories using specialized LangGraph agents for code review, security scanning, infrastructure analysis, testing evaluation, and automated engineering reports.",
+      tags: [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "Groq",
+        "PostgreSQL",
+        "Docker",
+        "Streamlit",
+      ],
+      github: "https://github.com/Amankhan1009/devops-ai-copilot",
+      demo: "https://aman-devops-ai-copilot.streamlit.app/",
+    },
+    {
       name: "Postgres MCP Server",
       description:
         "Production-grade AI database assistant for PostgreSQL with schema introspection, injection-hardened SQL execution, and Groq-powered SQL generation, explanation, optimization, and business insights.",
@@ -169,95 +283,39 @@ export const siteConfig = {
         "https://hub.docker.com/repository/docker/amankhan1009/postgres-mcp-server",
     },
     {
-      name: "Weather MCP Server",
+      name: "DevSecOps CI/CD Pipeline",
       description:
-        "An MCP server that gives AI assistants access to weather data through a focused set of tools for current conditions and forecasts.",
-      tags: ["Python", "FastMCP", "MCP", "Weather API"],
-      github: "https://github.com/Amankhan1009/weather-mcp-server",
-      docker:
-        "https://hub.docker.com/repository/docker/amankhan1009/weather-mcp-server/general",
-    },
-    {
-      name: "DevOps AI Copilot",
-      description:
-        "An AI-powered DevOps assistant designed to help developers understand, troubleshoot, and automate common infrastructure and delivery workflows.",
-      tags: ["Python", "LLMs", "Agentic AI", "Docker", "DevOps"],
-      github: "https://github.com/Amankhan1009/devops-ai-copilot",
-      demo: "https://aman-devops-ai-copilot.streamlit.app/",
-    },
-    {
-      name: "AI File Assistant",
-      description:
-        "A conversational file assistant that uses retrieval-augmented generation to answer questions about uploaded documents and return grounded responses.",
-      tags: ["Python", "RAG", "LangChain", "Embeddings", "Streamlit"],
-      github: "https://github.com/Amankhan1009/File-Assistant-Agent",
-      demo: "https://file-assistant-frontend.onrender.com/",
-    },
-    {
-      name: "Customer Support AI Agent",
-      description:
-        "A stateful customer-support agent that combines conversational AI with retrieval and tool use to provide helpful, context-aware responses.",
-      tags: ["Python", "LangGraph", "LangChain", "RAG", "FastAPI"],
-      github: "https://github.com/Amankhan1009/customer-support-agent",
-      demo: "https://customer-support-agent-frontend.onrender.com/",
-    },
-    {
-      name: "Todo AI Agent",
-      description:
-        "An agentic todo application that lets users manage tasks through natural language while keeping actions structured and stateful.",
-      tags: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "LLMs"],
-      github: "https://github.com/Amankhan1009/todo-agent",
-      demo: "https://aman-todo-agent.streamlit.app/",
-    },
-    {
-      name: "EDUGEN AI",
-      description:
-        "An AI learning platform that helps generate personalized educational content and supports students with interactive, practical study assistance.",
-      tags: ["Python", "Generative AI", "Streamlit", "LLMs"],
-      github: "https://github.com/Amankhan1009/EDUGEN-AI",
-      demo: "https://aman-edugen-ai.streamlit.app/",
-    },
-    {
-      name: "NL-to-SQL Chatbot",
-      description:
-        "A natural-language interface for exploring relational data, translating user questions into SQL and returning understandable database insights.",
-      tags: ["Python", "SQL", "LLMs", "PostgreSQL", "Streamlit"],
-      github: "https://github.com/Amankhan1009/NL-to-SQL-Chatbot",
-    },
-    {
-      name: "Search Engine with LangChain",
-      description:
-        "A semantic search application that combines document processing, embeddings, and LangChain retrieval to return relevant results from a custom corpus.",
-      tags: ["Python", "LangChain", "Embeddings", "Vector Search"],
-      github: "https://github.com/Amankhan1009/Search-Engine-With-Langchain",
-      demo: "https://search-engine-with-langchain-aman.streamlit.app/",
-    },
-    {
-      name: "Project Green Vision",
-      description:
-        "A computer-vision project that applies machine learning to support environmental awareness and practical sustainability-focused insights.",
-      tags: ["Python", "Computer Vision", "TensorFlow", "Streamlit"],
-      github: "https://github.com/Amankhan1009/Project-Green-Vision",
-    },
-    {
-      name: "Rock Paper Scissors Detector",
-      description:
-        "A real-time computer-vision game that recognizes hand gestures through a camera feed and classifies rock, paper, and scissors.",
-      tags: ["Python", "Computer Vision", "TensorFlow", "OpenCV"],
-      github: "https://github.com/Amankhan1009/Rock-Paper-Scissors-Detector",
-      demo: "https://amankhan-rockpaperscissrdetector.streamlit.app/",
+        "An end-to-end DevSecOps CI/CD pipeline integrating secret scanning (Gitleaks), container vulnerability scanning (Trivy), IaC scanning (Checkov), secrets management (HashiCorp Vault), Docker builds, Terraform provisioning, and multi-environment deployment to AWS EC2.",
+      tags: [
+        "GitHub Actions",
+        "Terraform",
+        "Docker",
+        "AWS",
+        "Trivy",
+        "Gitleaks",
+        "Checkov",
+        "Vault",
+      ],
+      github: "https://github.com/Amankhan1009/devsecops-project",
     },
   ],
   experience: [
     {
       company: "Capgemini",
+      role: "Analyst / Software Engineer",
+      dates: "Aug 2026 – Present",
+      bullets: [
+        "Complete internal cloud-native backend engineering labs, containerized Python/Docker assessments, and DevOps readiness workflows while architecting open-source LLM evaluation, observability, and multi-agent infrastructure tooling.",
+      ],
+    },
+    {
+      company: "Capgemini",
       role: "Cloud & DevOps Trainee (Left Shift Program)",
       dates: "Jan 2026 – May 2026",
       bullets: [
-        "Provisioned cloud infrastructure using Terraform and CloudFormation, including VPCs, EC2 instances, networking components, and Security Groups.",
-        "Automated CI/CD workflows using GitHub, Jenkins, Docker, Kubernetes, EKS, Minikube, and Helm.",
-        "Implemented infrastructure and application monitoring using Prometheus and Grafana to improve system observability.",
-        "Built a security-integrated DevSecOps CI/CD pipeline using GitHub Actions, Gitleaks, Trivy, Infrastructure-as-Code security scanning, and automated Dev, Staging, and Production deployment workflows.",
+        "Provisioned reproducible AWS infrastructure using Terraform and CloudFormation, configuring isolated VPCs, EC2 compute, routing, and least-privilege Security Groups.",
+        "Automated multi-stage CI/CD pipelines across GitHub Actions, Jenkins, Docker, Kubernetes (EKS/Minikube), and Helm, backed by Prometheus and Grafana telemetry.",
+        "Built an automated DevSecOps pipeline integrating Gitleaks secret detection, Trivy container scanning, and IaC security validation across Dev, Staging, and Production environments.",
       ],
     },
     {
@@ -265,7 +323,7 @@ export const siteConfig = {
       role: "Machine Learning & Cloud Intern",
       dates: "Jan 2025 – Mar 2025",
       bullets: [
-        "Developed and evaluated machine learning models using Python and Scikit-learn, applying data preprocessing, feature engineering, model training, evaluation, and cloud deployment practices across end-to-end ML workflows.",
+        "Built and benchmarked supervised ML pipelines in Python and Scikit-learn, automating feature engineering, cross-validation, and containerized cloud model deployment.",
       ],
     },
   ],

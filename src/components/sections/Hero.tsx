@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, PenLine } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -24,49 +23,14 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 /**
- * Hero section — the page's thesis statement.
+ * Hero section — clean, editorial introduction.
  *
- * Signature moment: a soft accent-colored glow that follows the cursor
- * behind the headline (desktop only, disabled under prefers-reduced-motion),
- * paired with the three role badges auto-cycling a highlighted state so the
- * "AI Engineer → Platform Engineer → DevOps Engineer" identity reads at a
- * glance without a typewriter effect.
+ * Uses a subtle architectural dot-grid backdrop (masked softly toward the edges)
+ * and cycles a highlighted role pill across "AI Engineer → Platform Engineer →
+ * DevOps Engineer".
  */
 export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
   const [activeRole, setActiveRole] = useState(0);
-
-  const glowX = useMotionValue(0);
-  const glowY = useMotionValue(0);
-  const springX = useSpring(glowX, { stiffness: 120, damping: 20, mass: 0.5 });
-  const springY = useSpring(glowY, { stiffness: 120, damping: 20, mass: 0.5 });
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setReducedMotion(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const onMove = (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      glowX.set(e.clientX - rect.left);
-      glowY.set(e.clientY - rect.top);
-    };
-
-    el.addEventListener("mousemove", onMove);
-    return () => el.removeEventListener("mousemove", onMove);
-  }, [reducedMotion, glowX, glowY]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -78,48 +42,25 @@ export function Hero() {
   return (
     <section
       id="top"
-      ref={sectionRef}
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
     >
-      {!reducedMotion && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            background: `radial-gradient(600px circle at ${springX}px ${springY}px, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%)`,
-          }}
-        />
-      )}
-
-      {/* Ambient center glow, always present, gives the section depth even
-          before the cursor moves / on touch devices */}
+      {/* Subtle masked dot-grid texture for quiet depth in both light and dark modes */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
-        style={{ background: "var(--accent)" }}
+        className="hero-dot-grid pointer-events-none absolute inset-0"
       />
 
       <div className="relative z-10 flex flex-col items-center gap-6 text-center">
         {/* Profile Avatar */}
-        <div className="relative">
-          <div
-            aria-hidden
-            className="absolute -inset-1 rounded-full opacity-50 blur-md"
-            style={{
-              background:
-                "radial-gradient(circle, var(--accent) 0%, transparent 70%)",
-            }}
+        <div className="border-border bg-card relative h-28 w-28 overflow-hidden rounded-full border p-1 shadow-sm sm:h-32 sm:w-32">
+          <Image
+            src={siteConfig.avatar}
+            alt={siteConfig.name}
+            width={128}
+            height={128}
+            priority
+            className="h-full w-full rounded-full object-cover"
           />
-          <div className="border-border/80 bg-card relative h-28 w-28 overflow-hidden rounded-full border-2 shadow-2xl ring-2 ring-white/10 sm:h-32 sm:w-32">
-            <Image
-              src={siteConfig.avatar}
-              alt={siteConfig.name}
-              width={128}
-              height={128}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </div>
         </div>
 
         <h1 className="text-display leading-[1.05] font-semibold tracking-tight">
@@ -179,6 +120,16 @@ export function Hero() {
             className="text-foreground-muted hover:text-foreground transition-colors"
           >
             <LinkedinIcon className="h-5 w-5" />
+          </a>
+          <a
+            href={siteConfig.links.blog}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label="Tech Blog (DEV)"
+            title="Tech Blog (DEV)"
+            className="text-foreground-muted hover:text-foreground transition-colors"
+          >
+            <PenLine className="h-5 w-5" strokeWidth={1.8} />
           </a>
         </div>
       </div>

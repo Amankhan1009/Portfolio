@@ -1,4 +1,11 @@
-import { ArrowUpRight, FileText, GitBranch, Mail, Network } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileText,
+  GitBranch,
+  Mail,
+  Network,
+  PenLine,
+} from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 
@@ -64,6 +71,14 @@ export function Contact() {
               className="border-border text-foreground-muted hover:border-border-hover hover:text-foreground inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm transition-colors"
             >
               <Network size={17} /> LinkedIn
+            </a>
+            <a
+              href={siteConfig.links.blog}
+              target="_blank"
+              rel="noreferrer"
+              className="border-border text-foreground-muted hover:border-border-hover hover:text-foreground inline-flex items-center gap-2 rounded-md border px-4 py-2.5 text-sm transition-colors"
+            >
+              <PenLine size={17} /> Tech Blog
             </a>
             <a
               href={siteConfig.links.resume}
