@@ -305,7 +305,7 @@ export const siteConfig = {
   experience: [
     {
       company: "Capgemini",
-      role: "Analyst / Software Engineer",
+      role: "Software Engineer",
       dates: "Aug 2026 – Present",
       bullets: [
         "Complete internal cloud-native backend engineering labs, containerized Python/Docker assessments, and DevOps readiness workflows while architecting open-source LLM evaluation, observability, and multi-agent infrastructure tooling.",
