@@ -7,6 +7,8 @@ type ProjectItem = {
   github?: string;
   demo?: string;
   docker?: string;
+  paper?: string;
+  models?: string;
 };
 
 /**
@@ -25,6 +27,8 @@ export function buildSystemPrompt(): string {
       const links = [
         proj.github ? `GitHub: ${proj.github}` : null,
         proj.demo ? `Live Demo: ${proj.demo}` : null,
+        proj.paper ? `Preprint (Zenodo): ${proj.paper}` : null,
+        proj.models ? `LoRA Adapters (Hugging Face): ${proj.models}` : null,
         proj.docker ? `Docker: ${proj.docker}` : null,
       ]
         .filter(Boolean)

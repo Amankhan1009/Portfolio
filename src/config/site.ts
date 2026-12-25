@@ -107,7 +107,7 @@ export const siteConfig = {
     {
       name: "rlvr-micro — Empirical RLVR & GRPO Study",
       description:
-        "An empirical study of Reinforcement Learning with Verifiable Rewards on Qwen2.5-1.5B under a fixed LoRA budget, comparing vanilla GRPO, unbiased Dr. GRPO, and LoRA-SFT on a 4,300-row zero-leakage Countdown task. Includes a safe AST + Fraction verifier (12/12 tests), reward-hacking controls, and pass@1/pass@8 generalization analysis — beating LoRA-SFT by +12.0 pts ID greedy (52.3%) and 1.62× OOD greedy (7.0%).",
+        "Empirical study of GRPO, Dr. GRPO, SFT warmup, and spurious rewards on Qwen2.5-1.5B (LoRA, 1.182% trainable params) over a 4,300-row zero-leakage Countdown benchmark with a deterministic AST + Fraction verifier (12/12 tests). Shows SFT warmup is mandatory, lifts ID greedy pass@1 from 40.3% to 52.3% (+12.0 pp, p = 0.0041) with a pass@8 crossover, Dr. GRPO cuts OOD rule violations by 22.8%, and spurious rewards yield +0.0 pp — published as a Zenodo preprint with Hugging Face LoRA adapters.",
       tags: [
         "Python",
         "RLVR",
@@ -115,10 +115,13 @@ export const siteConfig = {
         "Dr. GRPO",
         "LoRA",
         "Qwen2.5",
+        "Hugging Face",
         "Pytest",
         "Research",
       ],
       github: "https://github.com/Amankhan1009/rlvr-micro",
+      paper: "https://doi.org/10.5281/zenodo.25612651",
+      models: "https://huggingface.co/zoro1005/rlvr-micro-qwen2.5-1.5b",
     },
     {
       name: "RAGBench — Production LLM & RAG Evaluation Platform",

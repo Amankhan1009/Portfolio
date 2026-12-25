@@ -1,4 +1,10 @@
-import { ArrowUpRight, Container, GitBranch } from "lucide-react";
+import {
+  ArrowUpRight,
+  Box,
+  Container,
+  FileText,
+  GitBranch,
+} from "lucide-react";
 
 import { siteConfig } from "@/config/site";
 
@@ -9,6 +15,8 @@ type Project = {
   github?: string;
   demo?: string;
   docker?: string;
+  paper?: string;
+  models?: string;
 };
 
 /** Projects section — a compact, data-driven showcase of selected work. */
@@ -58,6 +66,30 @@ export function Projects() {
                       className="hover:text-foreground transition-colors"
                     >
                       <ArrowUpRight size={19} strokeWidth={1.7} />
+                    </a>
+                  ) : null}
+                  {project.paper ? (
+                    <a
+                      href={project.paper}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Read ${project.name} preprint on Zenodo`}
+                      title="Preprint (Zenodo)"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      <FileText size={18} strokeWidth={1.7} />
+                    </a>
+                  ) : null}
+                  {project.models ? (
+                    <a
+                      href={project.models}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.name} models on Hugging Face`}
+                      title="LoRA Adapters (Hugging Face)"
+                      className="hover:text-foreground transition-colors"
+                    >
+                      <Box size={18} strokeWidth={1.7} />
                     </a>
                   ) : null}
                   {project.docker ? (

@@ -339,6 +339,9 @@ function getFriendlyLinkLabel(url: string, explicitLabel?: string): string {
     return explicitLabel.trim();
   }
   if (url.includes("github.com")) return "GitHub";
+  if (url.includes("huggingface.co")) return "Hugging Face";
+  if (url.includes("doi.org") || url.includes("zenodo.org"))
+    return "Preprint (Zenodo)";
   if (url.includes("t.me")) return "Telegram Bot";
   if (url.includes("dev.to")) return "Tech Blog";
   if (url.includes("linkedin.com")) return "LinkedIn";
