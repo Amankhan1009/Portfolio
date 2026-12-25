@@ -41,6 +41,13 @@ export function buildSystemPrompt(): string {
     })
     .join("\n\n");
 
+  const writingSummary = siteConfig.writing
+    .map(
+      (item) =>
+        `- **${item.title}** (${item.type}, ${item.platform}, ${item.date}) — ${item.url}`,
+    )
+    .join("\n");
+
   const experienceSummary = siteConfig.experience
     .map((exp) => {
       const bullets = exp.bullets.map((b) => `     * ${b}`).join("\n");
@@ -111,6 +118,9 @@ ${experienceSummary}
 
 ## Featured Projects & Architecture
 ${projectsSummary}
+
+## Writing & Research
+${writingSummary}
 
 ## Certifications & Unlisted Information
 - Currently, no external certifications are explicitly cataloged on the portfolio website. If asked about certifications, state that none are explicitly listed on this site, but point the visitor to Aman's LinkedIn profile or suggest inquiring with him directly.

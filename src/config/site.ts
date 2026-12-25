@@ -330,11 +330,37 @@ export const siteConfig = {
       ],
     },
   ],
+  writing: [
+    {
+      title: "Where Do Tiny-Model RLVR Gains Really Come From?",
+      type: "Preprint",
+      platform: "Zenodo",
+      date: "Dec 2026",
+      url: "https://doi.org/10.5281/zenodo.25612651",
+    },
+    {
+      title:
+        "How I Built an Autonomous AI LinkedIn Publisher at $0/Month (With Cross-Model Fact-Checking & Docker CI)",
+      type: "Article",
+      platform: "DEV.to",
+      date: "Dec 2026",
+      url: "https://dev.to/amankhan1009/how-i-built-an-autonomous-ai-linkedin-publisher-at-0month-with-cross-model-fact-checking--4027",
+    },
+    {
+      title:
+        "Why I Stopped Manually Testing My RAG Pipeline (And Built a CI Gate Instead)",
+      type: "Article",
+      platform: "DEV.to",
+      date: "Dec 2026",
+      url: "https://dev.to/amankhan1009/why-i-stopped-manually-testing-my-rag-pipeline-and-built-a-ci-gate-instead-2id0",
+    },
+  ],
   nav: [
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
     { label: "Projects", href: "#projects" },
     { label: "Experience", href: "#experience" },
+    { label: "Writing", href: "#writing" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
 } as const;

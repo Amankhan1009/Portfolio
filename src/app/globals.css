@@ -15,23 +15,22 @@
 :root {
   color-scheme: light;
 
-  /* Warm editorial paper & ink */
-  --background: #f6f4ef;
-  --background-secondary: #ece9e1;
-  --card: #ffffff;
-  --card-hover: #fbfaf7;
-  --border: #e2dfd7;
-  --border-hover: #cbc6bb;
+  /* Pure monochrome editorial light theme (Vercel / Paco / Rauno style) */
+  --background: #ffffff;
+  --background-secondary: #f5f5f5;
+  --card: #fafafa;
+  --card-hover: #f2f2f2;
+  --border: #e5e5e5;
+  --border-hover: #c9c9c9;
 
-  --foreground: #18181b;
-  --foreground-muted: #52525b;
-  --foreground-subtle: #71717a;
+  --foreground: #111111;
+  --foreground-muted: #525252;
+  --foreground-subtle: #737373;
 
-  /* Deep spruce/teal — grounded, calm, distinct from generic AI blue */
-  --accent: #0f766e;
-  --accent-hover: #115e59;
+  --accent: #111111;
+  --accent-hover: #2a2a2a;
   --accent-foreground: #ffffff;
-  --accent-text: #0f766e;
+  --accent-text: #111111;
 
   --radius: 0.75rem;
 }
@@ -39,22 +38,22 @@
 .dark {
   color-scheme: dark;
 
-  /* Warm graphite charcoal — editorial, easy on the eyes */
-  --background: #141413;
-  --background-secondary: #1b1b19;
-  --card: #1c1c1a;
-  --card-hover: #232320;
-  --border: #2e2e2a;
-  --border-hover: #44443e;
+  /* Pure obsidian monochrome dark theme — crisp, restrained, timeless */
+  --background: #0a0a0a;
+  --background-secondary: #111111;
+  --card: #121212;
+  --card-hover: #1a1a1a;
+  --border: #262626;
+  --border-hover: #3d3d3d;
 
-  --foreground: #f3f2ee;
-  --foreground-muted: #a8a59e;
-  --foreground-subtle: #7c7a73;
+  --foreground: #ededed;
+  --foreground-muted: #a1a1a1;
+  --foreground-subtle: #737373;
 
-  --accent: #2a9d8f;
-  --accent-hover: #36b3a4;
-  --accent-foreground: #0b1413;
-  --accent-text: #4fb3a4;
+  --accent: #ededed;
+  --accent-hover: #ffffff;
+  --accent-foreground: #0a0a0a;
+  --accent-text: #ededed;
 }
 
 @theme inline {

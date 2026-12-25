@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
  */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>("#about");
+  const [activeHref, setActiveHref] = useState<string>("#projects");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {

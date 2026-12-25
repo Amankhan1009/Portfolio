@@ -135,8 +135,8 @@ export function Hero() {
       </div>
 
       <a
-        href="#about"
-        aria-label="Scroll to About section"
+        href="#projects"
+        aria-label="Scroll to Projects section"
         className="text-foreground-subtle hover:text-foreground-muted absolute bottom-8 left-1/2 -translate-x-1/2 transition-colors motion-safe:animate-bounce"
       >
         <ArrowDown size={20} />
