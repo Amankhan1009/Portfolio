@@ -47,6 +47,8 @@ export const siteConfig = {
         "LangGraph",
         "MCP",
         "Hugging Face",
+        "LoRA",
+        "GRPO",
         "LLMs",
         "RAG",
         "LLM-as-a-Judge Evaluation",
@@ -126,7 +128,7 @@ export const siteConfig = {
     {
       name: "RAGBench — Production LLM & RAG Evaluation Platform",
       description:
-        "An automated evaluation, benchmarking, and CI/CD regression testing platform for production LLM, RAG, and AI agent systems. Features multi-provider BYOK encryption (Groq, OpenAI, Claude, Gemini), deterministic & LLM-as-a-judge evaluators, automated regression tolerance gates (±2%), and real-time LangSmith cloud observability.",
+        "A two-tier automated LLM, RAG, and AI agent evaluation service built with FastAPI, Async SQLAlchemy, and Neon PostgreSQL (AES-256 BYOK encryption). Pairs sub-millisecond deterministic retrieval recall checks with structured LLM-as-a-Judge faithfulness scoring, persisting metrics against Git commit SHAs and enforcing GitHub Actions PR regression gates (±2%) backed by a 125-test Pytest suite.",
       tags: [
         "Python",
         "FastAPI",
@@ -190,7 +192,7 @@ export const siteConfig = {
     {
       name: "AegisAI — Enterprise AI Operations Platform",
       description:
-        "A production-style AI operations platform designed for secure, reliable, observable, cost-aware, and testable AI service delivery.",
+        "A fault-tolerant FastAPI LLM inference gateway backed by PostgreSQL, Redis response caching, JWT/RBAC auth, idempotency keys, exponential backoff retries, and circuit breakers. Instrumented with OpenTelemetry traces, Prometheus metrics, audit logs, automated failure-injection tests, and a real-time Streamlit telemetry dashboard.",
       tags: [
         "Python",
         "FastAPI",
@@ -308,7 +310,7 @@ export const siteConfig = {
       role: "Software Engineer",
       dates: "Aug 2026 – Present",
       bullets: [
-        "Complete internal cloud-native backend engineering labs, containerized Python/Docker assessments, and DevOps readiness workflows while architecting open-source LLM evaluation, observability, and multi-agent infrastructure tooling.",
+        "Contribute to internal Cloud & Backend Engineering initiatives, building containerized Python backend services with Docker and standardizing DevOps build, configuration, and deployment workflows.",
       ],
     },
     {
