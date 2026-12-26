@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+
 import { siteConfig } from "@/config/site";
 
 /**
@@ -39,6 +41,35 @@ export function About() {
                   <dd className="text-foreground mt-1 text-sm">{fact.value}</dd>
                 </div>
               ))}
+              {siteConfig.certifications.length > 0 && (
+                <div className="border-border border-t pt-4">
+                  <dt className="text-foreground-subtle font-mono text-xs tracking-wide uppercase">
+                    Certifications
+                  </dt>
+                  <dd className="mt-1.5 flex flex-col gap-2">
+                    {siteConfig.certifications.map((cert) => (
+                      <a
+                        key={cert.credentialId}
+                        href={cert.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group text-foreground inline-flex items-start justify-between gap-2 text-sm transition-opacity hover:opacity-80"
+                      >
+                        <span>
+                          {cert.name}
+                          <span className="text-foreground-subtle block font-mono text-[11px]">
+                            {cert.issuer} · {cert.date}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          size={15}
+                          className="text-foreground-subtle group-hover:text-foreground mt-0.5 shrink-0 transition-colors"
+                        />
+                      </a>
+                    ))}
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>

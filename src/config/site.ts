@@ -32,6 +32,16 @@ export const siteConfig = {
     institution: "Haldia Institute of Technology",
     graduationYear: "2026",
   },
+  certifications: [
+    {
+      name: "Microsoft Certified: Azure Fundamentals",
+      issuer: "Microsoft",
+      date: "Nov 2026",
+      credentialId: "5E9B409EFA6AD068",
+      certificationNumber: "DCA47T-CC5BE5",
+      url: "https://learn.microsoft.com/en-us/users/amanalammd-6407/credentials/certification/azure-fundamentals?tab=credentials-tab",
+    },
+  ],
   skills: [
     {
       category: "Languages",

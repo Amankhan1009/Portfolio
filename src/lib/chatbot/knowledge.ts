@@ -48,6 +48,13 @@ export function buildSystemPrompt(): string {
     )
     .join("\n");
 
+  const certificationsSummary = siteConfig.certifications
+    .map(
+      (cert) =>
+        `- **${cert.name}** (${cert.issuer}, earned ${cert.date}) — Credential ID: \`${cert.credentialId}\`, Certification Number: \`${cert.certificationNumber}\` — Verify: ${cert.url}`,
+    )
+    .join("\n");
+
   const experienceSummary = siteConfig.experience
     .map((exp) => {
       const bullets = exp.bullets.map((b) => `     * ${b}`).join("\n");
@@ -122,7 +129,8 @@ ${projectsSummary}
 ## Writing & Research
 ${writingSummary}
 
-## Certifications & Unlisted Information
-- Currently, no external certifications are explicitly cataloged on the portfolio website. If asked about certifications, state that none are explicitly listed on this site, but point the visitor to Aman's LinkedIn profile or suggest inquiring with him directly.
+## Certifications
+${certificationsSummary}
+- If asked about any certification not listed above, clearly state that it is not listed on the portfolio and suggest checking Aman's LinkedIn profile or contacting him directly.
 `;
 }
