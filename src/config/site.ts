@@ -39,7 +39,7 @@ export const siteConfig = {
       date: "Nov 2026",
       credentialId: "5E9B409EFA6AD068",
       certificationNumber: "DCA47T-CC5BE5",
-      url: "https://learn.microsoft.com/en-us/users/amanalammd-6407/credentials/certification/azure-fundamentals?tab=credentials-tab",
+      url: "https://learn.microsoft.com/en-us/users/amanalammd-6407/credentials/5e9b409efa6ad068",
     },
   ],
   skills: [
